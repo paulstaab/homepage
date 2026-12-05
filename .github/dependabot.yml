@@ -4,19 +4,25 @@ updates:
     directory: "/"
     schedule:
       interval: weekly
-    assignees:
-      - "paulstaab"
+    assignees: ["paulstaab"]
+    groups:
+      npm:
+        patterns: ["*"]
 
   - package-ecosystem: "devcontainers"
     directory: "/"
     schedule:
-      interval: weekly
-    assignees:
-      - "paulstaab"
+      interval: monthly
+    assignees: ["paulstaab"]
+    groups:
+      devcontainers:
+        patterns: ["*"]
 
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
-      interval: weekly
-    assignees:
-      - "paulstaab"
+      interval: monthly
+    assignees: ["paulstaab"]
+    groups:
+      github-actions:
+        patterns: ["*"]
