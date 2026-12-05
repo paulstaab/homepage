@@ -1,7 +1,9 @@
-name: Deploy to GitHub Pages
+name: Homepage CI and deploy
 
 on:
   push:
+    branches: [main]
+  pull_request:
     branches: [main]
   workflow_dispatch:
   schedule:
@@ -11,12 +13,12 @@ permissions:
   contents: read
 
 concurrency:
-  group: github-pages
-  cancel-in-progress: false
+  group: ${{ github.event_name == 'pull_request' && format('homepage-pr-{0}', github.event.pull_request.number) || 'github-pages' }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   build:
-    if: github.ref == 'refs/heads/main'
+    name: Build and check homepage
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -30,9 +32,9 @@ jobs:
       - run: npm ci
       - run: npm run build
         env:
-          LEGAL_STREET: ${{ secrets.LEGAL_STREET }}
-          LEGAL_CITY: ${{ secrets.LEGAL_CITY }}
-          LEGAL_EMAIL: ${{ secrets.LEGAL_EMAIL }}
+          LEGAL_STREET: ${{ (github.event_name == 'pull_request' || github.ref != 'refs/heads/main') && 'Musterstraße 1' || secrets.LEGAL_STREET }}
+          LEGAL_CITY: ${{ (github.event_name == 'pull_request' || github.ref != 'refs/heads/main') && '12345 Musterstadt' || secrets.LEGAL_CITY }}
+          LEGAL_EMAIL: ${{ (github.event_name == 'pull_request' || github.ref != 'refs/heads/main') && 'contact@example.org' || secrets.LEGAL_EMAIL }}
       - name: Check HTML
         uses: chabad360/htmlproofer@master
         with:
@@ -45,10 +47,12 @@ jobs:
             exit 1
           fi
       - uses: actions/upload-pages-artifact@v4
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         with:
           path: dist
 
   deploy:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     needs: build
     runs-on: ubuntu-latest
     permissions:
