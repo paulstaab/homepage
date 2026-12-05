@@ -1,0 +1,19 @@
+---
+import { LEGAL_STREET, LEGAL_CITY, LEGAL_EMAIL } from 'astro:env/server';
+
+if (![LEGAL_STREET, LEGAL_CITY, LEGAL_EMAIL].every((value) => value?.trim())) {
+  throw new Error('Set LEGAL_STREET, LEGAL_CITY and LEGAL_EMAIL before building the site.');
+}
+
+// Hide contiguous contact strings from simple scanners while keeping the text readable without JavaScript.
+const encode = (value: string) =>
+  Array.from(value, (character) => `&#${character.codePointAt(0)};`).join('');
+---
+
+<p>
+  Dr. Paul Staab<br />
+  <Fragment set:html={encode(LEGAL_STREET.trim())} /><br />
+  <Fragment set:html={encode(LEGAL_CITY.trim())} /><br />
+  Deutschland<br />
+  E-Mail: <Fragment set:html={encode(LEGAL_EMAIL.trim())} />
+</p>

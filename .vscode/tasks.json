@@ -1,0 +1,54 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "npm: ci",
+      "type": "shell",
+      "command": "npm ci",
+      "problemMatcher": []
+    },
+    {
+      "label": "npm: dev",
+      "type": "npm",
+      "script": "dev",
+      "isBackground": true,
+      "problemMatcher": [],
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      }
+    },
+    {
+      "label": "npm: build",
+      "type": "npm",
+      "script": "build",
+      "problemMatcher": [],
+      "group": "build"
+    },
+    {
+      "label": "npm: preview",
+      "type": "npm",
+      "script": "preview",
+      "isBackground": true,
+      "problemMatcher": []
+    },
+    {
+      "label": "npm: outdated",
+      "type": "shell",
+      "command": "npm outdated",
+      "problemMatcher": []
+    },
+    {
+      "label": "npm: update dependencies",
+      "type": "shell",
+      "command": "npm update",
+      "problemMatcher": []
+    },
+    {
+      "label": "npm: audit",
+      "type": "shell",
+      "command": "npm audit",
+      "problemMatcher": []
+    }
+  ]
+}
